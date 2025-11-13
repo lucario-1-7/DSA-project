@@ -3,10 +3,17 @@ from tkinter import messagebox, simpledialog
 
 # Load dictionary data
 dictionary = {}
-with open("wordsForDictionary.txt", "r", encoding="utf-8") as f:
-    for line in f:
-        word, meaning = line.strip().split(" ", 1)
-        dictionary[word] = meaning
+file = open("wordsForDictionary.txt", "r", encoding="utf-8")
+
+for line in file:
+    line = line.strip()
+
+    if not line or " " not in line:
+        continue   # skip blank or broken lines
+
+    word, meaning = line.split(" ", 1)
+    dictionary[word] = meaning
+
 
 # --- FUNCTIONS ---
 
