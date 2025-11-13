@@ -1,0 +1,10 @@
+all: main dictionary.o actual.o
+
+actual.o: actual.c
+	gcc -c actual.c
+
+dictionary.o: dictionary.c
+	gcc -c dictionary.c
+
+main: dictionary.o actual.o
+	gcc -o main dictionary.o actual.o
